@@ -3,6 +3,9 @@ const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
 const connectDB = require("./src/config/db");
+
+
+
 dotenv.config();
 const app = express();
 // Middleware
@@ -12,6 +15,8 @@ app.use(express.json());
 connectDB();
 // Routes
 app.use("/api/users", require("./src/routes/userRoutes"));
+app.use("/api/cours",  require("./src/routes/coursRoutes"));
+app.use("/api/lecon", require("./src/routes/leconRoutes"));
 // Lancer le serveur
 const PORT = process.env.PORT || 5000;
 
